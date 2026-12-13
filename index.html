@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="ELITE CITY Official Website">
+<title>ELITE CITY | إيليت سيتي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#090711;
+  --panel:#151024;
+  --panel2:#201431;
+  --purple:#8738ed;
+  --purple2:#a855f7;
+  --light:#d6b4ff;
+  --white:#fff;
+  --muted:#aa9bbd;
+  --line:#ffffff16;
+  --glow:#8738ed55;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button,a{font-family:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:0}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+  radial-gradient(circle at 15% 20%,#8738ed20,transparent 35%),
+  radial-gradient(circle at 85% 75%,#a855f715,transparent 35%);
+}
+
+/* LOADER */
+.loader{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#090711;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:.6s;
+}
+.loader.hide{opacity:0;visibility:hidden}
+.loader img{
+  width:125px;height:125px;
+  object-fit:cover;border-radius:28px;
+  box-shadow:0 0 45px var(--glow);
+}
+.loader h2{margin-top:20px;letter-spacing:4px}
+.loader p{color:var(--muted);font-size:13px}
+
+/* WELCOME */
+.welcome{
+  position:fixed;
+  inset:0;
+  z-index:9000;
+  background:#080610f5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  backdrop-filter:blur(15px);
+}
+.welcome.hidden{display:none}
+.welcome-card{
+  width:100%;
+  max-width:430px;
+  background:linear-gradient(145deg,#211532,#100c1b);
+  border:1px solid #a855f755;
+  border-radius:25px;
+  padding:32px 25px;
+  text-align:center;
+  box-shadow:0 0 60px #8738ed30;
+  animation:appear .5s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.welcome-logo{
+  width:100px;height:100px;
+  object-fit:cover;border-radius:25px;
+  border:2px solid var(--purple);
+  box-shadow:0 0 30px var(--glow);
+  margin-bottom:18px;
+}
+.welcome-card h1{font-size:25px;margin-bottom:8px}
+.welcome-card p{color:var(--muted);font-size:14px;line-height:2}
+.welcome-card input{
+  width:100%;
+  margin:20px 0 12px;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #ffffff20;
+  outline:none;
+  background:#090711;
+  color:white;
+  text-align:center;
+  font-size:16px;
+}
+.welcome-card input:focus{border-color:var(--purple)}
+.main-btn{
+  display:inline-block;
+  background:linear-gradient(110deg,var(--purple),var(--purple2));
+  color:white;
+  padding:12px 25px;
+  border-radius:12px;
+  font-weight:800;
+  width:100%;
+  box-shadow:0 5px 25px #8738ed40;
+  transition:.3s;
+}
+.main-btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.welcome-step{display:none}
+.welcome-step.active{display:block}
+.error{color:#ff7777;font-size:12px;display:none;margin-bottom:8px}
+
+/* HEADER */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:#090711eF;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:13px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;
+  font-weight:900;letter-spacing:2px;
+}
+.brand img{
+  width:43px;height:43px;
+  object-fit:cover;border-radius:12px;
+}
+.menu-button{
+  background:var(--panel);
+  border:1px solid var(--line);
+  width:45px;height:43px;
+  border-radius:12px;
+  color:white;
+  font-size:23px;
+}
+.menu{
+  display:none;
+  position:absolute;
+  top:72px;
+  left:20px;
+  width:220px;
+  background:#171024;
+  border:1px solid #ffffff20;
+  border-radius:15px;
+  padding:10px;
+  box-shadow:0 15px 40px #0009;
+}
+.menu.open{display:block}
+.menu button{
+  width:100%;
+  background:transparent;
+  color:#ddd;
+  padding:11px;
+  text-align:right;
+  border-radius:9px;
+  font-weight:700;
+}
+.menu button:hover,.menu button.selected{
+  background:#8738ed30;color:#d6b4ff;
+}
+.menu .join-menu{
+  background:var(--purple);
+  color:white;
+  text-align:center;
+  margin-top:7px;
+}
+
+/* LAYOUT */
+main{max-width:1200px;margin:auto;padding:25px 20px 60px}
+.view{display:none;animation:appear .4s ease}
+.view.active{display:block}
+.hero{
+  min-height:510px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  flex-direction:column;
+  padding:55px 15px;
+}
+.hero-logo{
+  width:145px;height:145px;
+  object-fit:cover;border-radius:32px;
+  border:2px solid #a855f7;
+  box-shadow:0 0 55px var(--glow);
+  margin-bottom:25px;
+}
+.eyebrow{
+  color:var(--light);
+  font-weight:800;
+  letter-spacing:4px;
+  font-size:13px;
+}
+.hero h1{
+  font-size:clamp(40px,8vw,75px);
+  font-weight:900;
+  letter-spacing:3px;
+  margin:8px 0;
+  background:linear-gradient(90deg,#fff,#c59aff,#8738ed);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{
+  color:var(--muted);
+  max-width:650px;
+  line-height:2.1;
+  margin-bottom:25px;
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{
+  padding:12px 25px;
+  border-radius:12px;
+  font-weight:800;
+  display:inline-block;
+  transition:.3s;
+}
+.btn-primary{background:var(--purple);color:white}
+.btn-outline{border:1px solid #a855f7;color:var(--light)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px var(--glow)}
+.section-head{text-align:center;margin:25px 0 35px}
+.section-head small{color:var(--purple2);font-weight:800;letter-spacing:3px}
+.section-head h2{font-size:32px;margin:5px 0}
+.section-head p{color:var(--muted);font-size:14px}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+.card{
+  background:linear-gradient(145deg,#1c1429,#100d19);
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:23px;
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-5px);
+  border-color:#8738ed99;
+  box-shadow:0 10px 35px #8738ed15;
+}
+.card-icon{
+  width:48px;height:48px;
+  display:grid;place-items:center;
+  background:#8738ed25;
+  color:var(--light);
+  border-radius:14px;
+  font-size:23px;
+  margin-bottom:14px;
+}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px;line-height:2}
+.card .mini-link{
+  display:inline-block;
+  margin-top:15px;
+  color:var(--light);
+  font-size:13px;
+  font-weight:800;
+}
+
+/* RULES */
+.rule-tabs{
+  display:flex;gap:9px;flex-wrap:wrap;
+  justify-content:center;margin-bottom:22px;
+}
+.rule-tabs button{
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:#ddd;
+  padding:10px 15px;
+  border-radius:10px;
+  font-weight:700;
+}
+.rule-tabs button.active{
+  background:var(--purple);
+  color:white;
+}
+.rule-search{
+  display:block;
+  width:100%;
+  max-width:500px;
+  margin:0 auto 20px;
+  padding:13px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  color:white;
+  outline:none;
+  font-family:inherit;
+}
+.rules-list{display:grid;gap:12px}
+.rule{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px 18px;
+  line-height:2;
+  color:#e4d9f0;
+}
+.rule b{color:var(--light)}
+.rule-number{
+  display:inline-grid;place-items:center;
+  width:27px;height:27px;
+  border-radius:8px;background:#8738ed30;
+  color:var(--light);margin-left:8px;
+  font-size:12px;
+}
+
+/* FOUNDERS */
+.founder{text-align:center}
+.founder img{
+  width:145px;height:145px;
+  object-fit:cover;border-radius:50%;
+  border:3px solid var(--purple);
+  box-shadow:0 0 30px var(--glow);
+  margin-bottom:15px;
+}
+.founder h3{font-size:21px}
+.founder span{color:var(--light);font-size:13px}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);
+  padding:25px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+footer strong{color:var(--light)}
+@media(max-width:600px){
+  .hero{min-height:440px}
+  .hero-logo{width:120px;height:120px}
+  .section-head h2{font-size:26px}
+  main{padding-left:14px;padding-right:14px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <img src="https://raw.githubusercontent.com/shhrya683-cpu/Elite-city-/main/IMG_9716.jpeg" alt="ELITE CITY">
+  <h2>ELITE CITY</h2>
+  <p>الهيبة تبدأ من هنا</p>
+</div>
+
+<!-- WELCOME SYSTEM -->
+<div class="welcome" id="welcome">
+  <div class="welcome-card">
+
+    <img class="welcome-logo"
+    src="https://raw.githubusercontent.com/shhrya683-cpu/Elite-city-/main/IMG_9716.jpeg"
+    alt="ELITE CITY">
+
+    <div class="welcome-step active" id="nameStep">
+      <h1>أهلاً بك في ELITE CITY</h1>
+      <p>قبل دخولك إلى الموقع، نحتاج منك كتابة اسمك.</p>
+      <input id="visitorName" type="text" maxlength="25"
+      placeholder="اكتب اسمك هنا" autocomplete="given-name">
+      <div class="error" id="nameError">فضلاً اكتب اسمك أولاً</div>
+      <button class="main-btn" onclick="submitName()">متابعة</button>
+    </div>
+
+    <div class="welcome-step" id="confirmStep">
+      <h1 id="welcomeTitle">أهلاً بك!</h1>
+      <p>يسعدنا وجودك في مدينة ELITE CITY.</p>
+      <p>اضغط على الزر بالأسفل لتأكيد دخولك واستكشاف الموقع.</p>
+      <button class="main-btn" onclick="confirmEntry()">تأكيد الدخول</button>
+    </div>
+
+  </div>
+</div>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#" onclick="openView('home')">
+      <img src="https://raw.githubusercontent.com/shhrya683-cpu/Elite-city-/main/IMG_9716.jpeg" alt="الشعار">
+      <span>ELITE CITY</span>
+    </a>
+
+    <button class="menu-button" onclick="toggleMenu()" aria-label="القائمة">☰</button>
+
+    <div class="menu" id="menu">
+      <button onclick="openView('home')">⌂ الرئيسية</button>
+      <button onclick="openView('rules')">⚖ القوانين</button>
+      <button onclick="openView('jobs')">✦ الوظائف</button>
+      <button onclick="openView('founders')">♛ المؤسسون</button>
+      <button onclick="openView('servers')">◎ السيرفر</button>
+      <button onclick="openView('activation')">✧ التفعيل</button>
+      <button onclick="openView('contact')">✉ التواصل</button>
+      <a class="btn join-menu" href="https://discord.gg/e-10" target="_blank" rel="noopener">دخول الديسكورد</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="view active" id="home">
+  <div class="hero">
+    <img class="hero-logo"
+    src="https://raw.githubusercontent.com/shhrya683-cpu/Elite-city-/main/IMG_9716.jpeg"
+    alt="ELITE CITY">
+    <div class="eyebrow">WELCOME TO</div>
+    <h1>ELITE CITY</h1>
+    <p>
+      عالم مختلف، تجربة مميزة، ومجتمع يجمعنا.
+      عِش تجربتك واصنع قصتك داخل إيليت سيتي.
+      <br>الهيبة تبدأ من هنا.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://discord.gg/e-10" target="_blank" rel="noopener">انضم إلى السيرفر</a>
+      <button class="btn btn-outline" onclick="openView('rules')">استعراض القوانين</button>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <small>ELITE CITY</small>
+    <h2>اكتشف الموقع</h2>
+    <p>كل ما تحتاج معرفته عن المدينة في مكان واحد</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">⚖</div>
+      <h3>قوانين المدينة</h3>
+      <p>اطّلع على القوانين والتعليمات قبل المشاركة في المدينة.</p>
+      <button class="mini-link" onclick="openView('rules')">عرض القوانين ←</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">✦</div>
+      <h3>الوظائف</h3>
+      <p>تعرّف على الوظائف المتاحة داخل المدينة.</p>
+      <button class="mini-link" onclick="openView('jobs')">استعراض الوظائف ←</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">♛</div>
+      <h3>المؤسسون</h3>
+      <p>تعرّف على مؤسسي مجتمع ELITE CITY.</p>
+      <button class="mini-link" onclick="openView('founders')">عرض المؤسسين ←</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">✧</div>
+      <h3>التفعيل</h3>
+      <p>تعرّف على شروط التفعيل قبل دخول المدينة.</p>
+      <button class="mini-link" onclick="openView('activation')">شروط التفعيل ←</button>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="view" id="rules">
+  <div class="section-head">
+    <small>ELITE CITY RULES</small>
+    <h2>قوانين المدينة</h2>
+    <p>يرجى قراءة القوانين والالتزام بها</p>
+  </div>
+
+  <div class="rule-tabs" id="ruleTabs">
+    <button class="active" onclick="showRules('general',this)">القوانين العامة</button>
+    <button onclick="showRules('rp',this)">قوانين الرول بلاي</button>
+    <button onclick="showRules('police',this)">الشرطة والعسكرية</button>
+    <button onclick="showRules('ems',this)">الإسعاف</button>
+    <button onclick="showRules('court',this)">المحاكم</button>
+    <button onclick="showRules('crime',this)">العصابات والجريمة</button>
+    <button onclick="showRules('cars',this)">المركبات والقيادة</button>
+  </div>
+
+  <input class="rule-search" id="ruleSearch"
+  placeholder="ابحث عن قانون..." oninput="searchRules()">
+
+  <div class="rules-list" id="rulesList"></div>
+</section>
+
+<!-- JOBS -->
+<section class="view" id="jobs">
+  <div class="section-head">
+    <small>CAREERS</small>
+    <h2>الوظائف المتاحة</h2>
+    <p>اكتشف المجالات المتاحة داخل ELITE CITY</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="card-icon">🚓</div><h3>الشرطة</h3><p>حفظ الأمن وتطبيق الأنظمة داخل المدينة.</p></div>
+    <div class="card"><div class="card-icon">🪖</div><h3>العسكرية</h3><p>تنظيم المهام العسكرية وحماية المدينة.</p></div>
+    <div class="card"><div class="card-icon">🚑</div><h3>الهلال الأحمر</h3><p>تقديم الخدمات الإسعافية للمواطنين.</p></div>
+    <div class="card"><div class="card-icon">⚖</div><h3>المحاماة</h3><p>تمثيل الأطراف ومتابعة القضايا.</p></div>
+    <div class="card"><div class="card-icon">🔧</div><h3>الميكانيكي</h3><p>صيانة المركبات وتقديم خدمات الإصلاح.</p></div>
+    <div class="card"><div class="card-icon">🚕</div><h3>المواصلات</h3><p>نقل المواطنين وتقديم خدمات التوصيل.</p></div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section class="view" id="founders">
+  <div class="section-head">
+    <small>THE FOUNDERS</small>
+    <h2>مؤسسو ELITE CITY</h2>
+    <p>القائمون على تأسيس هذا المجتمع</p>
+  </div>
+  <div class="grid">
+    <div class="card founder">
+      <img src="https://raw.githubusercontent.com/shhrya683-cpu/Elite-city-/main/IMG_9717.jpeg" alt="أبو راشد">
+      <h3>أبو راشد</h3>
+      <span>المؤسس</span>
+    </div>
+    <div class="card founder">
+      <img src="https://raw.githubusercontent.com/shhrya683-cpu/Elite-city-/main/IMG_9718.jpeg" alt="عبد العزيز">
+      <h3>عبد العزيز</h3>
+      <span>المؤسس</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVER -->
+<section class="view" id="servers">
+  <div class="section-head">
+    <small>OUR COMMUNITY</small>
+    <h2>سيرفر ELITE CITY</h2>
+    <p>مكانك بيننا، انضم وابدأ رحلتك</p>
+  </div>
+  <div class="grid">
+    <div class="card" style="text-align:center">
+      <img src="https://raw.githubusercontent.com/shhrya683-cpu/Elite-city-/main/IMG_9716.jpeg"
+      alt="سيرفر ELITE CITY"
+      style="width:125px;height:125px;object-fit:cover;border-radius:25px;margin-bottom:15px">
+      <h3>ELITE CITY DISCORD</h3>
+      <p>انضم إلى مجتمعنا عبر ديسكورد.</p>
+      <a class="btn btn-primary" style="margin-top:18px" href="https://discord.gg/e-10" target="_blank" rel="noopener">الانضمام للسيرفر</a>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVATION -->
+<section class="view" id="activation">
+  <div class="section-head">
+    <small>ACTIVATION</small>
+    <h2>شروط التفعيل</h2>
+    <p>تأكد من استيفاء الشروط قبل تقديم طلبك</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="card-icon">01</div><h3>العمر</h3><p>العمر المسموح به 13 سنة فما فوق.</p></div>
+    <div class="card"><div class="card-icon">02</div><h3>الشخصيات</h3><p>الحد الأقصى شخصيتان لكل لاعب.</p></div>
+    <div class="card"><div class="card-icon">03</div><h3>الالتزام</h3><p>الالتزام بالقوانين واحترام جميع اللاعبين.</p></div>
+    <div class="card"><div class="card-icon">04</div><h3>الرول بلاي</h3><p>احترام سيناريوهات الرول بلاي وعدم إفساد تجربة الآخرين.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:25px">
+    <a class="btn btn-primary" href="https://discord.gg/e-10" target="_blank" rel="noopener">التقديم عبر الديسكورد</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="contact">
+  <div class="section-head">
+    <small>CONTACT US</small>
+    <h2>تواصل معنا</h2>
+    <p>يسعدنا انضمامك إلى مجتمعنا</p>
+  </div>
+  <div class="grid">
+    <div class="card" style="text-align:center">
+      <div class="card-icon" style="margin:auto auto 15px">💬</div>
+      <h3>Discord</h3>
+      <p>للتواصل والاستفسارات والانضمام إلى المجتمع.</p>
+      <a class="btn btn-primary" style="margin-top:15px" href="https://discord.gg/e-10" target="_blank" rel="noopener">تواصل معنا</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>ELITE CITY</strong>
+  <p>الهيبة تبدأ من هنا</p>
+  <p>جميع الحقوق محفوظة © ELITE CITY 2026</p>
+</footer>
+
+<script>
+/* LOADER */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hide');
+  },1200);
+});
+
+/* VISITOR WELCOME */
+let visitor = localStorage.getItem('eliteCityVisitor');
+
+window.addEventListener('load',()=>{
+  if(visitor){
+    document.getElementById('welcome').classList.add('hidden');
+  }
+});
+
+function submitName(){
+  const input=document.getElementById('visitorName');
+  const name=input.value.trim();
+
+  if(!name){
+    document.getElementById('nameError').style.display='block';
+    input.focus();
+    return;
+  }
+
+  if(name.length<2){
+    document.getElementById('nameError').textContent='اكتب اسماً مكوّناً من حرفين على الأقل';
+    document.getElementById('nameError').style.display='block';
+    return;
+  }
+
+  visitor=name;
+  document.getElementById('nameStep').classList.remove('active');
+  document.getElementById('confirmStep').classList.add('active');
+  document.getElementById('welcomeTitle').textContent='يا هلا '+name+'!';
+}
+
+function confirmEntry(){
+  localStorage.setItem('eliteCityVisitor',visitor);
+  document.getElementById('welcome').classList.add('hidden');
+}
+
+document.getElementById('visitorName').addEventListener('keydown',e=>{
+  if(e.key==='Enter')submitName();
+});
+
+/* NAVIGATION */
+function toggleMenu(){
+  document.getElementById('menu').classList.toggle('open');
+}
+
+function openView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(target)target.classList.add('active');
+
+  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('menu').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* RULE DATA
+   هذه أمثلة أولية قابلة للتعديل.
+   أضف نص قوانينك المعتمدة هنا للحفاظ على نسختك الرسمية.
+*/
+const ruleData={
+  general:[
+    'يجب احترام جميع اللاعبين والإداريين.',
+    'يمنع السب أو الإساءة أو العنصرية.',
+    'يمنع استغلال الثغرات أو الأخطاء التقنية.',
+    'يمنع انتحال شخصية لاعب أو إداري آخر.',
+    'يجب الالتزام بتعليمات الإدارة.',
+    'يمنع نشر الروابط أو الإعلانات دون إذن.'
+  ],
+  rp:[
+    'يجب الالتزام بتقمص الشخصية طوال السيناريو.',
+    'يمنع استخدام معلومات خارج اللعبة داخل الرول بلاي.',
+    'يمنع إفساد السيناريوهات على اللاعبين الآخرين.',
+    'يجب إعطاء كل موقف حقه من التفاعل.',
+    'يمنع الخروج من السيناريو لتجنب نتائجه.',
+    'يجب احترام قوانين الحياة الواقعية داخل المدينة.'
+  ],
+  police:[
+    'يجب على أفراد الشرطة والعسكرية الالتزام بالأنظمة.',
+    'يمنع استغلال الرتبة أو الصلاحيات.',
+    'يجب احترام التسلسل الإداري.',
+    'يمنع استخدام الصلاحيات لأغراض شخصية.',
+    'يجب التعامل مع المواطنين وفق الأنظمة.'
+  ],
+  ems:[
+    'يجب على المسعفين الالتزام بمهامهم.',
+    'يمنع استغلال الوظيفة لمصلحة شخصية.',
+    'يجب التعامل باحترام مع جميع الحالات.',
+    'يمنع تعطيل عمل المسعفين أو إفساد مهامهم.'
+  ],
+  court:[
+    'يجب احترام القضاة والمحامين داخل المحكمة.',
+    'يمنع مقاطعة الجلسات دون إذن.',
+    'يجب تقديم الأدلة والالتزام بإجراءات المحكمة.',
+    'يمنع التلاعب بالأدلة أو تقديم معلومات مضللة.'
+  ],
+  crime:[
+    'يجب الالتزام بقوانين الرول بلاي أثناء السيناريوهات.',
+    'يمنع الاعتداء دون سبب واضح داخل السيناريو.',
+    'يجب احترام قواعد التفاوض والتفاعل.',
+    'يمنع استغلال الثغرات لتحقيق مكاسب غير عادلة.'
+  ],
+  cars:[
+    'يجب قيادة المركبات بطريقة مناسبة للموقف.',
+    'يمنع استخدام المركبة لإفساد سيناريو الآخرين.',
+    'يجب احترام أنظمة المرور.',
+    'يمنع القيادة غير المنطقية في المواقف الجادة.'
+  ]
+};
+
+let currentCategory='general';
+
+function showRules(category,button){
+  currentCategory=category;
+  document.querySelectorAll('.rule-tabs button').forEach(b=>b.classList.remove('active'));
+  if(button)button.classList.add('active');
+  document.getElementById('ruleSearch').value='';
+  renderRules(ruleData[category]||[]);
+}
+
+function renderRules(items){
+  const container=document.getElementById('rulesList');
+  container.innerHTML='';
+
+  if(items.length===0){
+    container.innerHTML='<div class="rule">لا توجد نتائج مطابقة.</div>';
+    return;
+  }
+
+  items.forEach((item,index)=>{
+    const div=document.createElement('div');
+    div.className='rule';
+
+    const number=document.createElement('span');
+    number.className='rule-number';
+    number.textContent=index+1;
+
+    div.appendChild(number);
+    div.appendChild(document.createTextNode(item));
+    container.appendChild(div);
+  });
+}
+
+function searchRules(){
+  const query=document.getElementById('ruleSearch').value.trim().toLowerCase();
+  const items=(ruleData[currentCategory]||[]).filter(item=>item.toLowerCase().includes(query));
+  renderRules(items);
+}
+
+showRules('general',document.querySelector('.rule-tabs button'));
+</script>
+
+</body>
+</html>
